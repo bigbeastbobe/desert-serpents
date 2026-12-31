@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desert Serpents</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Hunt, fight and grow in a desert that is new every time. One life. Survival of the fittest.">
+<meta name="theme-color" content="#1a0f08">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Serpents">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="shade"></div><div id="hurt"></div>
+
+<section id="load" class="panel"><p id="loadText">Shaping a new desert</p><div class="track"><b id="bar"></b></div></section>
+
+<section id="menu" class="panel" hidden>
+  <div class="top"><h1>Desert<br>Serpents</h1><span class="coins" data-coins>0</span></div>
+  <div class="foot">
+    <p class="place"><strong id="place"></strong><span id="placeSub"></span></p>
+    <div class="row acts"><button id="cont" class="main" hidden></button><button id="play" class="main">Start the hunt</button><button id="shopBtn">Snakes</button><button id="reroll">New desert</button></div>
+    <p id="best"></p><button id="install" class="link" hidden>Put it on your home screen</button>
+  </div>
+</section>
+
+<section id="hud" hidden>
+  <div id="tags"></div>
+  <div class="vitals"><div id="lv">1</div><div class="bars"><div class="bar hp"><b id="hp"></b><span id="hpT"></span></div><div class="bar st"><b id="st"></b></div><div class="bar xp"><b id="xp"></b></div><p><span class="coins" id="coinHud">0</span><span id="rank"></span></p></div></div>
+  <div class="corner"><canvas id="radar" width="220" height="220"></canvas><button id="pauseBtn" aria-label="Pause"><i></i><i></i></button><button id="viewBtn">View</button></div>
+  <div id="stick"><i></i><b id="nub"></b></div>
+  <button id="sprint" class="act">Sprint</button><button id="strike" class="act">Strike</button>
+</section>
+<div id="banner"></div><div id="toast" role="status"></div>
+
+<section id="shop" class="panel" hidden>
+  <div class="top"><h2 id="shopHead">Snakes</h2><span class="coins" data-coins>0</span></div>
+  <div class="sheet scroll">
+    <div class="tabs"><button id="tabS" aria-pressed="true">Snakes</button><button id="tabL" aria-pressed="false">Bloodline</button></div>
+    <div id="snakeCard"><div class="who"><button id="prev" class="arrow" aria-label="Previous snake"></button><div><strong id="sName"></strong><p id="sTrait"></p></div><button id="next" class="arrow" aria-label="Next snake"></button></div><div id="sStats"></div><button id="sBuy" class="main"></button></div>
+    <div id="lineCard" hidden><p>Bloodline upgrades are permanent. Every snake you hatch gets them.</p><div id="lineList"></div></div>
+    <button id="shopDone">Back to the desert</button>
+  </div>
+</section>
+<section id="pick" class="panel dim scroll" hidden><h2 id="pickHead"></h2><p>Choose a mutation</p><div id="cards"></div></section>
+<section id="pause" class="panel dim scroll" hidden><h2>Paused</h2><ul id="ups"></ul><div class="col"><button id="resume" class="main">Keep hunting</button><button id="viewBtn2">Switch camera</button><button id="mute"></button><button id="quit">Save and leave</button></div></section>
+<section id="dead" class="panel dim scroll" hidden><h2>You died</h2><p id="killer"></p><p class="coins big" id="earned">0</p><dl><div><dt>Level</dt><dd id="dl"></dd></div><div><dt>Eaten</dt><dd id="dk"></dd></div><div><dt>Survived</dt><dd id="dt"></dd></div><div><dt>Score</dt><dd id="ds"></dd></div></dl><p id="rec"></p><p class="lost">Your size, levels and mutations are gone, and so is this desert. Your coins and snakes are safe.</p><div class="row"><button id="again" class="main">Hatch again</button><button id="spend">Spend coins</button><button id="home">Menu</button></div></section>
+<section id="how" class="panel dim scroll" hidden><h2>Add to home screen</h2><ol><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Scroll down and tap Add to Home Screen.</li><li>Tap Add. Open Serpents from its icon to play full screen, even offline.</li></ol><p class="lost">The home screen app keeps its own save, so add it before you start earning coins.</p><button>Got it</button></section>
+<script type="module" src="game.js"></script>
+</body>
+</html>
