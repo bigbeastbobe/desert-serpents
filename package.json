@@ -1,0 +1,19 @@
+{
+  "name": "desert-serpents",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A realistic 3D desert snake survival game for PC and iPhone.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2021,safari15 --outfile=docs/game.js && node tools/stamp.js",
+    "dev": "node tools/dev.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^6.0.2",
+    "@fontsource/rakkas": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
